@@ -7061,5 +7061,31 @@
       "expected_md5": "39a24d38b4d0e352e7818abd09d6815a",
       "cache_path": "qrels.txt"
     }
+  },
+  "workgrade": {
+    "note-reranking/docs": {
+      "url": "https://huggingface.co/datasets/Cryptojim/workgrade-note-reranking/resolve/d4cb9e5cb402d1cd0ffcb17acf622f96d9245848/corpus/test.parquet",
+      "size_hint": 16737,
+      "expected_md5": "946302b8795fe11af7f890ad0d49a1fa",
+      "cache_path": "note-reranking/corpus.parquet"
+    },
+    "note-reranking/queries": {
+      "url": "https://huggingface.co/datasets/Cryptojim/workgrade-note-reranking/resolve/d4cb9e5cb402d1cd0ffcb17acf622f96d9245848/queries/test.parquet",
+      "size_hint": 11817,
+      "expected_md5": "1da2c4810571a031c18c5ec0dfa1d6d9",
+      "cache_path": "note-reranking/queries.parquet"
+    },
+    "note-reranking/qrels": {
+      "url": "https://huggingface.co/datasets/Cryptojim/workgrade-note-reranking/resolve/d4cb9e5cb402d1cd0ffcb17acf622f96d9245848/qrels/test.parquet",
+      "size_hint": 8823,
+      "expected_md5": "cb65bc31824bf31ec159ae3fea21acb0",
+      "cache_path": "note-reranking/qrels.parquet"
+    },
+    "note-reranking/scoreddocs": {
+      "url": "https://huggingface.co/datasets/Cryptojim/workgrade-note-reranking/resolve/d4cb9e5cb402d1cd0ffcb17acf622f96d9245848/top_ranked/test.parquet",
+      "size_hint": 9555,
+      "expected_md5": "3194e2175ccff95149f5eebe42e8dbc6",
+      "cache_path": "note-reranking/top_ranked.parquet"
+    }
   }
-  }
+}
