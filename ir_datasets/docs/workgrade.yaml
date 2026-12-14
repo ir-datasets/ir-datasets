@@ -1,0 +1,47 @@
+_:
+  pretty_name: 'Workgrade'
+  desc: '
+<p>
+Workgrade Benchmarks by Utlyze tests whether a search system can find the right customer
+instruction among similar notes. Data are available under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+</p>
+<ul>
+<li><a href="https://workgrade.org/datasets/note-reranking/">Workgrade notes, files and limitations</a></li>
+<li><a href="https://huggingface.co/datasets/Cryptojim/workgrade-note-reranking">Hugging Face Dataset</a></li>
+</ul>
+'
+  bibtex_ids: ['Workgrade2026NoteReranking']
+
+note-reranking:
+  pretty_name: 'Workgrade Customer Note Reranking'
+  desc: '
+<p>
+Which loading dock should a driver use today? Which one did the driver use before repairs began?
+In this English test, four requests for each of 90 fictional accounts share four candidate notes.
+The 360 notes span 15 industries. Workgrade used AI to write 270 additional questions about
+earlier instructions, related facts and administrative details. Report the 90 original questions
+about current instructions separately. Dates, account labels and a capitalization clue have
+been removed. Wording still matters. A rule that ignores the question gets 61 of 90 current
+instructions right but only 90 of 360 overall. The rule picks the only note whose first word
+ends in a lowercase “s” if there is exactly one, then falls back to the first note. It gets
+both the current and the previous instructions right for zero of 90 accounts.
+</p>
+<p>
+For each query, rank the four notes in <code>scoreddocs</code>. One note answers the request
+and is marked relevant in <code>qrels</code>. Notes beyond that pool are unjudged. The four
+scores (4, 3, 2, 1) preserve the order of the original choices. They carry no estimate of relevance.
+Each note answers exactly one of the four requests for that account. Choosing a fixed position
+therefore yields 90 correct first choices out of 360. Treat the 90 accounts as the independent
+units when estimating uncertainty.
+</p>
+<ul>
+<li><a href="https://huggingface.co/datasets/Cryptojim/workgrade-note-reranking/tree/d4cb9e5cb402d1cd0ffcb17acf622f96d9245848">Dataset on Hugging Face (pinned revision)</a></li>
+<li><a href="https://workgrade.org/reports/paired-reranking/">Paired search study and limitations</a></li>
+<li><a href="https://openenv.workgrade.org/notes/">Try a request and compare choices</a></li>
+<li><a href="https://github.com/WorkgradeAI/workgrade-benchmarks/releases/tag/note-reranking-v1">Scoring code and recorded predictions</a></li>
+<li><a href="https://creativecommons.org/licenses/by/4.0/">Dataset License (CC BY 4.0)</a></li>
+</ul>
+'
+  official_measures: ['Success@1']
+  bibtex_ids: ['Workgrade2026NoteReranking']
