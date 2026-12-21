@@ -128,11 +128,9 @@ def apply_sub_slice(orig_slice: slice, new_slice: slice):
     return slice(start, stop, step)
 
 def slice_idx(orig_slice: slice, index: int):
-    if index >= 0:
-        index = orig_slice.start + index
-    else:
-        index = orig_slice.stop + index
-    return slice(index, min(index + 1, orig_slice.stop))
+    positions = range(orig_slice.start, orig_slice.stop, orig_slice.step or 1)
+    position = positions[index]
+    return slice(position, position + 1)
 
 
 class DocstoreSplitter:

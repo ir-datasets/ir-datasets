@@ -20,6 +20,18 @@ class TestUtil(unittest.TestCase):
     	self.assertEqual(ass(slice(0, 100), slice(1/3, 2/3)), slice(33, 66))
     	self.assertEqual(ass(slice(0, 100), slice(2/3, 3/3)), slice(66, 100))
 
+    def test_index_strided_slice(self):
+        positions = slice(1, 9, 3)  # 1, 4, 7
+        self.assertEqual(ir_datasets.util.slice_idx(positions, 1), slice(4, 5))
+        self.assertEqual(ir_datasets.util.slice_idx(positions, -1), slice(7, 8))
+        self.assertEqual(ir_datasets.util.slice_idx(positions, -3), slice(1, 2))
+
+    def test_index_outside_slice(self):
+        for positions, size in [(slice(1, 9, 3), 3), (slice(2, 5), 3), (slice(2, 2), 0)]:
+            for index in [size, -size - 1]:
+                with self.assertRaises(IndexError):
+                    ir_datasets.util.slice_idx(positions, index)
+
     def test_corpus_id(self):
         # typical
         self.assertEqual(ir_datasets.corpus_id("msmarco-document/trec-dl-2019/judged"), "msmarco-document")
