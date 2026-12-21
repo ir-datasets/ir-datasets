@@ -356,7 +356,7 @@ class SourceDocIter:
                 self.current_iter = None
             # jump ahead to the file that contains the desired index
             first = True
-            while first or self.current_end_idx < self.slice.start:
+            while first or self.current_end_idx <= self.slice.start:
                 source = next(self.sources)
                 self.next_index = self.current_end_idx
                 self.current_start_idx = self.current_end_idx
