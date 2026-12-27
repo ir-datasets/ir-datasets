@@ -37,6 +37,25 @@ class NqQrel(NamedTuple):
     yes_no_answer: str
 
 
+def _query_line(data):
+    return '{}\t{}\n'.format(data['example_id'], data['question_text'].replace('\t', ' '))
+
+
+class _DevQueries:
+    def __init__(self, dlcs):
+        self._dlcs = dlcs
+
+    def stream(self):
+        return ir_datasets.util.IterStream(iter(self))
+
+    def __iter__(self):
+        for name in sorted(self._dlcs.contents()):
+            if name.startswith('nq-dev-'):
+                with ir_datasets.util.GzipExtract(self._dlcs[name]).stream() as stream:
+                    for line in stream:
+                        yield _query_line(json.loads(line)).encode()
+
+
 class NqManager:
     def __init__(self, dlcs, base_path):
         self._dlcs = dlcs
@@ -106,7 +125,7 @@ class NqManager:
                         else:
                             did = doc_url_to_id[data['document_url']]
                         # queries
-                        f_queries.write('{}\t{}\n'.format(qid, data['question_text'].replace('\t', ' ')))
+                        f_queries.write(_query_line(data))
                         # qrels
                         qrels = {}
                         for ann in data['annotations']:
@@ -136,6 +155,9 @@ class NqManager:
                         pbar.update(1)
 
     def file_ref(self, path):
+        # Dev queries don't need the shared passage IDs assigned by the full build.
+        if path == 'dev.queries.tsv':
+            return ir_datasets.util.Cache(_DevQueries(self._dlcs), self._base_path/path)
         return _ManagedDlc(self, self._base_path/path)
 
 
